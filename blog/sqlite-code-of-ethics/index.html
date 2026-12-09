@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJKZ5JHS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQLite の倫理規範は全72条。第37条は「眠くなるな」。1週間守って開発した｜高橋 実来（Miku Takahashi）</title>
+<meta name="description" content="SQLite の Code of Ethics（全72条）には、取引先の書類の欄を埋めるために作った、誰も守る義務はない、と書いてあります。1週間守って開発し、違反を時刻と条番号つきで記録しました。">
+<link rel="canonical" href="https://newnet.jp/blog/sqlite-code-of-ethics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="高橋 実来（Miku Takahashi）">
+<meta property="og:title" content="SQLite の倫理規範は全72条。第37条は「眠くなるな」。1週間守って開発した">
+<meta property="og:description" content="SQLite の Code of Ethics（全72条）には、取引先の書類の欄を埋めるために作った、誰も守る義務はない、と書いてあります。1週間守って開発し、違反を時刻と条番号つきで記録しました。">
+<meta property="og:url" content="https://newnet.jp/blog/sqlite-code-of-ethics/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://newnet.jp/blog/sqlite-code-of-ethics/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQLite の倫理規範は全72条。第37条は「眠くなるな」。1週間守って開発した（newnet.jp ブログ）">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-09">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://newnet.jp/blog/sqlite-code-of-ethics/ogp.png">
+<meta name="twitter:title" content="SQLite の倫理規範は全72条。第37条は「眠くなるな」。1週間守って開発した">
+<meta name="twitter:description" content="SQLite の Code of Ethics（全72条）には、取引先の書類の欄を埋めるために作った、誰も守る義務はない、と書いてあります。1週間守って開発し、違反を時刻と条番号つきで記録しました。">
+<link rel="stylesheet" href="../blog.css">
+<link rel="alternate" type="application/rss+xml" title="newnet.jp ブログ" href="../feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "SQLite の倫理規範は全72条。第37条は「眠くなるな」。1週間守って開発した",
+  "description": "SQLite の Code of Ethics（全72条）には、取引先の書類の欄を埋めるために作った、誰も守る義務はない、と書いてあります。1週間守って開発し、違反を時刻と条番号つきで記録しました。",
+  "image": "https://newnet.jp/blog/sqlite-code-of-ethics/ogp.png",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "ja",
+  "url": "https://newnet.jp/blog/sqlite-code-of-ethics/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://newnet.jp/blog/sqlite-code-of-ethics/"
+  },
+  "keywords": [
+    "SQLite",
+    "Code of Ethics",
+    "行動規範",
+    "ネタ"
+  ],
+  "author": {
+    "@id": "https://newnet.jp/#person"
+  },
+  "publisher": {
+    "@id": "https://newnet.jp/#person"
+  },
+  "isPartOf": {
+    "@id": "https://newnet.jp/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "トップ",
+      "item": "https://newnet.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://newnet.jp/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SQLite の倫理規範は全72条。第37条は「眠くなるな」。1週間守って開発した",
+      "item": "https://newnet.jp/blog/sqlite-code-of-ethics/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="p-skip" href="#main">本文へ移動</a>
+
+<header class="l-header">
+  <div class="l-inner">
+    <a class="p-brand" href="../">newnet.jp<span class="p-brand__sub">ブログ</span></a>
+    <a class="p-header__top" href="../../">高橋 実来 トップページへ</a>
+  </div>
+</header>
+
+<div class="l-body">
+  <div class="l-inner">
+    <p class="p-breadcrumb"><a href="../../">トップ</a> ＞ <a href="../">ブログ</a> ＞ 本記事</p>
+
+    <div class="l-layout">
+    <main id="main">
+    <article class="p-card p-article">
+      <p class="p-postmeta"><span>投稿日 <time datetime="2026-12-09">2026年12月9日</time></span><span>更新日 <time datetime="2026-12-09">2026年12月9日</time></span></p>
+      <h1>SQLite の倫理規範は全72条。第37条は「眠&#8288;く&#8288;な&#8288;る&#8288;な」。1週間守って開発した</h1>
+      <ul class="p-tags" aria-label="タグ">
+        <li>SQLite</li><li>Code of Ethics</li><li>開発</li>
+      </ul>
+      <nav class="p-share p-share--top" aria-label="この記事を共有（上部）">
+        <span class="p-share__label">この記事を共有</span>
+        <ul>
+          <li><a href="https://x.com/intent/post?url=https%3A%2F%2Fnewnet.jp%2Fblog%2Fsqlite-code-of-ethics%2F&amp;text=SQLite%20%E3%81%AE%E5%80%AB%E7%90%86%E8%A6%8F%E7%AF%84%E3%81%AF%E5%85%A872%E6%9D%A1%E3%80%82%E7%AC%AC37%E6%9D%A1%E3%81%AF%E3%80%8C%E7%9C%A0%E3%81%8F%E3%81%AA%E3%82%8B%E3%81%AA%E3%80%8D%E3%80%821%E9%80%B1%E9%96%93%E5%AE%88%E3%81%A3%E3%81%A6%E9%96%8B%E7%99%BA%E3%81%97%E3%81%9F%E3%80%82" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://b.hatena.ne.jp/entry/s/newnet.jp/blog/sqlite-code-of-ethics/" target="_blank" rel="noopener">はてなブックマーク</a></li>
+          <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnewnet.jp%2Fblog%2Fsqlite-code-of-ethics%2F" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fnewnet.jp%2Fblog%2Fsqlite-code-of-ethics%2F" target="_blank" rel="noopener">LINE</a></li>
+        </ul>
+      </nav>
+      <p class="p-author">著者 <strong>高橋 実来</strong>（Miku Takahashi）</p>
+
+      <p>SQLite には倫理規範（Code of Ethics）があります。全72条。</p>
+      <p>冒頭には、取引先の書類の欄を埋めるために作った、と書いてあります。誰も守る義務はない、とも書いてあります。</p>
+      <p>第37条は「Be not drowsy.」（眠くなるな）です。</p>
+      <p>1週間、これを守って開発しました。違反は、時刻と条番号つきで記録しました。</p>
+
+      <h2 id="scope">適用範囲（私は対象外）</h2>
+      <blockquote lang="en">No one is required to follow The Rule, to know The Rule, or even to think that The Rule is a good idea.</blockquote>
+      <p>（訳）誰も、この戒律に従うことも、知ることも、良い考えだと思うことさえも、求められていません。</p>
+      <p>The Rule は、聖ベネディクトの戒律から採ったこの72条を指します。</p>
+      <p>誓っているのは、SQLite の開発者の側です。</p>
+      <blockquote lang="en">This is a one-way promise, or covenant. In other words, the developers are saying: "We will treat you this way regardless of how you treat us."</blockquote>
+      <p>（訳）これは一方向の約束、すなわち誓約です。言い換えれば、開発者はこう言っています。「あなたが私たちをどう扱おうと、私たちはあなたをこのように扱います」</p>
+      <p>私に守る義務はありません。この検証は不要です。</p>
+
+      <h2 id="setup">検証方法</h2>
+      <ol>
+        <li>72条を印刷して、モニターの横に貼る。</li>
+        <li>違反したら、時刻、条番号、内容を記録する。同じ日に同じ条を何度破っても、1件と数える。</li>
+        <li>神、キリスト、祈りなどに触れる19条は、信仰の事柄なので対象にしない（番号は末尾の注に記載）。対象は残りの53条。</li>
+        <li>期間は、2026年12月2日（水）の8時30分から12月8日（火）までの7日間。</li>
+      </ol>
+
+      <h2 id="log">違反ログ（12月2日〜12月8日）</h2>
+
+      <h3 id="day1">Day 1（12月2日・水）: デプロイを待つ3分で寝た</h3>
+      <ul>
+        <li>08:44 第37条「Be not drowsy.」（眠くなるな）<br>検証開始から14分後。サイトのデプロイが終わるのを待っていた。3分。</li>
+        <li>13:12 第37条<br>3限。本日2回目。</li>
+        <li>17:26 第28条「Utter only truth from heart and mouth.」（心からも口からも、真実だけを語れ）<br>AI コーディング支援（以下 AI）に「こちらは何も変えていない」と入力した。差分は217行あった。</li>
+        <li>21:08 第67条「Shun arrogance.」（傲慢を避けよ）<br>ドキュメントを読まずに、ローカル LLM の起動オプションを1時間52分調べた。答えは最初のページにあった。</li>
+        <li>23:47 第54条「Speak no useless words or words that move to laughter.」（無益な言葉や、笑いを誘う言葉を語るな）<br>コミットメッセージに「今日はここまで、寝る」と書いた。</li>
+      </ul>
+
+      <h3 id="day2">Day 2（12月3日・木）: 日没までに和解できず、再起動した</h3>
+      <ul>
+        <li>01:36 第37条「Be not drowsy.」（眠くなるな）<br>「寝る」と書いてから1時間49分後。ローカル LLM の推論を待っていた。目を開けると、入力欄に j が3行ぶん入っていた。</li>
+        <li>15:38 第22条「Do not give way to anger.」（怒りに身を任せるな）<br>ローカル LLM が同じ段落を3回出力した。声が大きくなった。</li>
+        <li>16:31 第71条「Make peace with your adversary before the sun sets.」（日が沈む前に、敵対する者と和解せよ）<br>相手は上のローカル LLM。この日の日没は16時23分（水戸）。再起動した。</li>
+        <li>21:47 第29条「Do not return evil for evil.」（悪に悪を返すな）<br>AI が私の変更を revert した。私はその revert を revert した。</li>
+        <li>23:58 第39条「Be not a grumbler.」（不平を言うな）<br>AI の利用上限に達した。不満を入力した。送信できなかった。</li>
+      </ul>
+
+      <h3 id="day3">Day 3（12月4日・金）: git blame の結果は自分だった</h3>
+      <ul>
+        <li>10:42 第40条「Be not a detractor.」（人を悪く言うな）<br>「これ書いたの誰」と言ってから、git blame を実行した。</li>
+        <li>10:44 第9条「Do not do to another what you would not have done to yourself.」（自分がされたくないことを、他人にするな）<br>コメントを書かずにコミットした。2分前の git blame で、過去の自分は他人だった。未来の自分も another に数える。</li>
+        <li>16:03 第53条「Do not love much talking.」（多弁を好むな）<br>AI への指示が2,146字になった。条文は、相手が人間かどうかを区別していない。</li>
+      </ul>
+
+      <h3 id="day4">Day 4（12月5日・土）: 条文は wine と書いている</h3>
+      <ul>
+        <li>07:12 第22条「Do not give way to anger.」（怒りに身を任せるな）<br>AI に作業を任せて寝た。朝、画面は「このコマンドを実行してよいですか？」で止まっていた。1つ目のコマンドだった。</li>
+        <li>09:31 第38条「Be not lazy.」（怠けるな）<br>昨日の第53条を受けて、指示を短くした。「いい感じに」。5字。</li>
+        <li>10:17 第37条「Be not drowsy.」（眠くなるな）<br>アプリのビルド待ち、6分40秒。寝た。</li>
+        <li>13:40 第25条「Do not give a false peace.」（偽りの平和を与えるな）<br>AI の出した差分は812行。読まずに、すべて承認した。</li>
+        <li>14:02 第23条「Do not nurse a grudge.」（恨みを抱き続けるな）<br>AI への指示書の1行目に「勝手に revert しないこと」と書き足した。</li>
+        <li>15:22 第35条「Be not addicted to wine.」（ワインに溺れるな）<br>第37条の対策として、朝からコーヒーを飲んでいる。4杯目。判定: 違反なし。</li>
+        <li>16:15 第71条「Make peace with your adversary before the sun sets.」（日が沈む前に、敵対する者と和解せよ）<br>linter と変数名で対立した。日没の8分前に、相手の言うとおりの名前に変えた。判定: 遵守。</li>
+        <li>16:50 第34条「Be not proud.」（思い上がるな）<br>テストが一発で通った。コミットから Co-Authored-By の行を消した。</li>
+        <li>20:44 第53条「Do not love much talking.」（多弁を好むな）<br>AI への指示、2,790字。</li>
+        <li>22:19 第65条「Be not jealous, nor harbor envy.」（嫉妬するな、ねたみを抱くな）<br>SNS で他人の GPU を見た。VRAM は、机の横のローカル LLM 用サーバー2台を足したより多かった。</li>
+      </ul>
+
+      <h3 id="day5">Day 5（12月6日・日）: UTC では、まだ朝だった</h3>
+      <ul>
+        <li>10:26 第25条「Do not give a false peace.」（偽りの平和を与えるな）<br>昨日、一発で通ったテストを読み返した。assert がなかった。</li>
+        <li>13:34 第64条「Hate no one.」（誰も憎むな）<br>AI が「おっしゃるとおりです」と言って、同じコードをもう一度出した。3回目である。憎んだ。金曜の第53条では、相手が人間かどうかを区別しなかった。今日は区別する。判定: 違反なし。</li>
+        <li>14:31 第53条「Do not love much talking.」（多弁を好むな）<br>AI への指示、1,873字。</li>
+        <li>15:10 第38条「Be not lazy.」（怠けるな）<br>火曜が締め切りのレポートは、題名だけ書いてある。今日も開発をした。</li>
+        <li>17:09 第71条「Make peace with your adversary before the sun sets.」（日が沈む前に、敵対する者と和解せよ）<br>アプリのビルドが通らないまま、外が暗くなった。ビルドのログの時刻は UTC で 08:09 だった。判定: 違反なし。</li>
+        <li>23:50 第39条「Be not a grumbler.」（不平を言うな）<br>サーバー2台のファンの音に、不平を言った。夕方には、その排気で手を温めていた。</li>
+      </ul>
+
+      <h3 id="day6">Day 6（12月7日・月）: 初めて違反ゼロを達成した</h3>
+      <ul>
+        <li>13:07 第37条「Be not drowsy.」（眠くなるな）<br>3限。drowsy は、眠い状態を指す。眠っている間は、眠くない。判定: 違反なし。</li>
+      </ul>
+      <p>この日はレポートを書いていた。開発はしていない。</p>
+
+      <h3 id="day7">Day 7（12月8日・火）: 通知を見た</h3>
+      <ul>
+        <li>02:48 第37条「Be not drowsy.」（眠くなるな）<br>レポートの参考文献を書いている途中で寝た。</li>
+        <li>14:07 第54条「Speak no useless words or words that move to laughter.」（無益な言葉や、笑いを誘う言葉を語るな）<br>このブログで、別の記事を公開した。笑いを誘うための記事である。</li>
+        <li>14:41 第34条「Be not proud.」（思い上がるな）<br>その記事が、想定より読まれている。通知を見た。</li>
+        <li>14:48 第34条<br>通知を見た。</li>
+        <li>14:53 第34条<br>通知を見た。</li>
+        <li>15:02 第34条<br>通知を見た。以後、この件の記録は省く。</li>
+        <li>22:15 第54条<br>この記事の下書きを書いた。本日2回目なので、件数は増えない。</li>
+        <li>23:41 第24条「Do not entertain deceit in your heart.」（心に欺きを抱くな）<br>検証を終える前に、記録を読み返した。「違反なし」とした判定は4件。Day 4 の第35条、Day 5 の第64条と第71条、Day 6 の第37条。すべて取り消して、違反に数えた。この条は、初日からモニターの横に貼ってあった。</li>
+      </ul>
+
+      <h2 id="result">結果: 遵守率</h2>
+      <div class="p-note">
+        <p class="p-note__title">集計（対象53条 × 7日 = 371）</p>
+        <ul>
+          <li>記録: 38行（うち「判定: 遵守」1行）</li>
+          <li>違反: 32件（19条）。同じ日の同じ条は1件。Day 7 に取り消した「違反なし」4件を含む</li>
+          <li>遵守率: 339 / 371 = 91.4%</li>
+          <li>最多: 第37条「Be not drowsy.」（7日中5日）</li>
+          <li>違反なし: 34条</li>
+        </ul>
+      </div>
+      <p>数字だけ見ると、優秀です。</p>
+
+      <h2 id="issues">既知の問題</h2>
+      <ol>
+        <li>違反なしの34条には、第3条「Do not murder.」と第5条「Do not steal.」が含まれる。守ったというより、機会がなかった。</li>
+        <li>記録が1行だけの Day 6 は、開発をしていない。遵守率を上げる最も確実な方法は、開発をしないことである。</li>
+        <li>指示は、5字だと第38条、1,873字だと第53条に当たった。適切なプロンプトの長さは、その間にある。まだ見つかっていない。</li>
+        <li>結果は SQLite の開発者に報告していない。報告しても、扱いは変わらない。一方向の誓約なので。</li>
+        <li>本記事は第54条に当たる。笑えた場合は「words that move to laughter」、笑えなかった場合は「useless words」。どちらでも、Day 7 の1件に含まれている。</li>
+      </ol>
+      <p>公開しました。</p>
+
+      <h2 id="history">付録: 取引先の書類の欄</h2>
+      <blockquote lang="en">This document was originally called a "Code of Conduct" and was created for the purpose of filling in a box on "supplier registration" forms submitted to the SQLite developers by some clients.</blockquote>
+      <p>（訳）この文書はもともと「Code of Conduct」と呼ばれ、一部の顧客から SQLite の開発者に送られてくる「取引先登録」の書類の、欄を埋めるために作られました。</p>
+      <p>2018年、作者の D. Richard Hipp 氏は The Register の取材に、行動規範を作るよう求めた顧客についてこう述べています。</p>
+      <blockquote lang="en">seemed to not care what the CoC was, as long as it was written down.</blockquote>
+      <p>（訳）文書になってさえいれば、CoC（Code of Conduct）の中身は気にしていないようだった。</p>
+      <p>同じ取材で、コーディングに関係がありそうな部分だけに絞ることもできた、とも述べています。絞らなかった理由はこうです。</p>
+      <blockquote lang="en">But that would put me in the position of editing and redacting Benedict of Nursia, as if I were wiser than he.</blockquote>
+      <p>（訳）しかしそれでは、私がヌルシアのベネディクトを編集し、削る立場になってしまう。まるで私のほうが賢いかのように。</p>
+      <p>今回の記録では、コーディングに最も関係があったのは第37条です。</p>
+      <p>2018年10月、名称は Code of Ethics に変わりました。</p>
+      <blockquote lang="en">Therefore this document was renamed to "Code of Ethics", as we are encouraged to do by rule 71 in particular and also rules 2, 8, 9, 18, 19, 30, 66, and in the spirit of all the rest.</blockquote>
+      <p>（訳）そのため、この文書は「Code of Ethics」に改名されました。とりわけ第71条が、また第2、8、9、18、19、30、66条が、そして残りすべての条の精神が、そうするよう促しているからです。</p>
+      <p>筆頭の第71条は、日が沈む前の和解です。SQLite は、文書の名前を変えました。Day 4 の私は、変数の名前を変えました。</p>
+      <p>冒頭の「History」の節は、次の一文で終わります。</p>
+      <blockquote lang="en">This document continues to be used for its original purpose - providing a reference to fill in the "code of conduct" box on supplier registration forms.</blockquote>
+      <p>（訳）この文書は今も、本来の目的のために使われています。取引先登録の書類にある「code of conduct」の欄を埋めるための、参照先としてです。</p>
+      <p>SQLite によれば、欄は今も埋まっています。</p>
+
+      <h2 id="notes">注</h2>
+      <p>対象外の19条は、God、Lord、Christ、holy、prayer、hell、Judgment、eternal、sins のいずれかの語を含む18条（第1、10、21、41、42、44、45、46、49、50、56、57、58、60、61、62、70、72条）と、霊的な指導者（spiritual mentor）に触れる第51条です。</p>
+
+      <h2 id="sources">出典</h2>
+      <p>いずれも2026年12月9日に閲覧しました。</p>
+      <ul>
+        <li><a href="https://sqlite.org/codeofethics.html" target="_blank" rel="noopener">SQLite: Code Of Ethics</a></li>
+        <li><a href="https://web.archive.org/web/20181024184950/https://www.sqlite.org/codeofethics.html" target="_blank" rel="noopener">SQLite: Code Of Ethics（Internet Archive、2018年10月24日時点）</a></li>
+        <li><a href="https://www.theregister.com/2018/10/22/sqlite_code_of_conduct/" target="_blank" rel="noopener">The Register「SQLite creator crucified after code of conduct warns devs to love God, and not kill, commit adultery, steal, curse...」</a>（2018年10月22日）</li>
+        <li><a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s0812.html" target="_blank" rel="noopener">国立天文台 暦計算室「日の出入り＠水戸(茨城県) 令和 8年(2026)12月」</a></li>
+      </ul>
+
+      <nav class="p-share" aria-label="この記事を共有">
+        <span class="p-share__label">この記事を共有</span>
+        <ul>
+          <li><a href="https://x.com/intent/post?url=https%3A%2F%2Fnewnet.jp%2Fblog%2Fsqlite-code-of-ethics%2F&amp;text=SQLite%20%E3%81%AE%E5%80%AB%E7%90%86%E8%A6%8F%E7%AF%84%E3%81%AF%E5%85%A872%E6%9D%A1%E3%80%82%E7%AC%AC37%E6%9D%A1%E3%81%AF%E3%80%8C%E7%9C%A0%E3%81%8F%E3%81%AA%E3%82%8B%E3%81%AA%E3%80%8D%E3%80%821%E9%80%B1%E9%96%93%E5%AE%88%E3%81%A3%E3%81%A6%E9%96%8B%E7%99%BA%E3%81%97%E3%81%9F%E3%80%82" target="_blank" rel="noopener">X</a></li>
+          <li><a href="https://b.hatena.ne.jp/entry/s/newnet.jp/blog/sqlite-code-of-ethics/" target="_blank" rel="noopener">はてなブックマーク</a></li>
+          <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnewnet.jp%2Fblog%2Fsqlite-code-of-ethics%2F" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fnewnet.jp%2Fblog%2Fsqlite-code-of-ethics%2F" target="_blank" rel="noopener">LINE</a></li>
+        </ul>
+      </nav>
+      <aside class="p-cta">
+        <p>ホームページ制作や開発のご相談、取材・執筆・講演のご依頼は、トップページの<a href="../../#contact">お問い合わせ</a>からどうぞ。</p>
+      </aside>
+    </article>
+    </main>
+
+    <aside class="l-side">
+      <details class="p-card p-toc" id="toc">
+        <summary>目次</summary>
+        <ol>
+          <li><a href="#scope">適用範囲（私は対象外）</a></li>
+          <li><a href="#setup">検証方法</a></li>
+          <li><a href="#log">違反ログ（12月2日〜12月8日）</a>
+            <ol>
+              <li><a href="#day1">Day 1（12月2日・水）: デプロイを待つ3分で寝た</a></li>
+              <li><a href="#day2">Day 2（12月3日・木）: 日没までに和解できず、再起動した</a></li>
+              <li><a href="#day3">Day 3（12月4日・金）: git blame の結果は自分だった</a></li>
+              <li><a href="#day4">Day 4（12月5日・土）: 条文は wine と書いている</a></li>
+              <li><a href="#day5">Day 5（12月6日・日）: UTC では、まだ朝だった</a></li>
+              <li><a href="#day6">Day 6（12月7日・月）: 初めて違反ゼロを達成した</a></li>
+              <li><a href="#day7">Day 7（12月8日・火）: 通知を見た</a></li>
+            </ol>
+          </li>
+          <li><a href="#result">結果: 遵守率</a></li>
+          <li><a href="#issues">既知の問題</a></li>
+          <li><a href="#history">付録: 取引先の書類の欄</a></li>
+          <li><a href="#notes">注</a></li>
+          <li><a href="#sources">出典</a></li>
+        </ol>
+      </details>
+    </aside>
+    </div>
+  </div>
+</div>
+<script>
+/* PC 幅では目次を開いた状態にする（スマホ幅では折りたたんだまま） */
+if (window.matchMedia('(min-width: 960px)').matches) document.getElementById('toc').open = true;
+</script>
+
+<footer class="l-footer">
+  <div class="l-inner">
+    <p><a href="../../">高橋 実来（Miku Takahashi）</a> ／ <a href="../">ブログ記事一覧</a> ／ <a href="../feed.xml">RSS</a></p>
+    <p><a href="../../privacy/">プライバシーポリシー</a> ／ <a href="../../terms/">利用規約</a></p>
+    <p>スクリーンショットの掲載と、画像などのファイルへの直リンクは禁止しています（<a href="../../terms/">利用規約</a>）。記事ページへのリンクは歓迎します。</p>
+    <p>© 2026 Miku Takahashi</p>
+  </div>
+</footer>
+
+</body>
+</html>
