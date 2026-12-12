@@ -5,8 +5,18 @@
     <link>https://newnet.jp/blog/</link>
     <description>高橋 実来（Miku Takahashi）のブログ。情報学・セキュリティや、使っている道具について書いた記事。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://newnet.jp/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>グッドデザイン・ニューホープ賞受賞したよ</title>
+      <link>https://newnet.jp/blog/good-design-new-hope-award/</link>
+      <guid isPermaLink="true">https://newnet.jp/blog/good-design-new-hope-award/</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate>
+      <description>2026年度グッドデザイン・ニューホープ賞で入選しました。応募1060点、受賞146点です。作品は、看護師の申し送りで前の勤務から変わったところだけを並べる電子カルテの画面「カルテdiff」。判定は if 文4行です。</description>
+      <category>グッドデザイン・ニューホープ賞</category>
+      <category>電子カルテ</category>
+      <category>diff</category>
+    </item>
     <item>
       <title>SQLite の倫理規範は全72条。第37条は「眠くなるな」。1週間守って開発した</title>
       <link>https://newnet.jp/blog/sqlite-code-of-ethics/</link>
