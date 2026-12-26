@@ -5,8 +5,19 @@
     <link>https://newnet.jp/blog/</link>
     <description>高橋 実来（Miku Takahashi）のブログ。情報学・セキュリティや、使っている道具について書いた記事。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://newnet.jp/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>BMW 純正ナビ（NBT）の CarPlay 後付けソフトを USB メモリで入れたら、iDrive に「現在処理ができません」と出ました</title>
+      <link>https://newnet.jp/blog/bmw-nbt-carplay/</link>
+      <guid isPermaLink="true">https://newnet.jp/blog/bmw-nbt-carplay/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
+      <description>BMW F 系の純正ナビ NBT（iDrive 4）に CarPlay / Android Auto を後付けする、無料でソースが公開されているソフト valinet/nbt-aacp を、USB メモリで入れた手順とワイヤレスの設定です。</description>
+      <category>BMW</category>
+      <category>NBT</category>
+      <category>CarPlay</category>
+      <category>Android Auto</category>
+    </item>
     <item>
       <title>グッドデザイン・ニューホープ賞受賞したよ</title>
       <link>https://newnet.jp/blog/good-design-new-hope-award/</link>
