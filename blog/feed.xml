@@ -8,11 +8,11 @@
     <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://newnet.jp/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>BMW 純正ナビ（NBT）の CarPlay 後付けソフトを USB メモリで入れたら、iDrive に「現在処理ができません」と出ました</title>
+      <title>BMW 純正ナビ（NBT）に CarPlay を後付けしようとして、自分の車を離れた場所から10分見ていました</title>
       <link>https://newnet.jp/blog/bmw-nbt-carplay/</link>
       <guid isPermaLink="true">https://newnet.jp/blog/bmw-nbt-carplay/</guid>
       <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
-      <description>BMW F 系の純正ナビ NBT（iDrive 4）に CarPlay / Android Auto を後付けする、無料でソースが公開されているソフト valinet/nbt-aacp を、USB メモリで入れた手順とワイヤレスの設定です。</description>
+      <description>BMW F 系の純正ナビ NBT に CarPlay を後付けする無料のソフト nbt-aacp を、USB メモリで入れた手順と、ワイヤレスに使える Wi-Fi 子機です。iDrive の「現在処理ができません」は想定どおりです。</description>
       <category>BMW</category>
       <category>NBT</category>
       <category>CarPlay</category>
