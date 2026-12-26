@@ -107,11 +107,10 @@
 
       <h3 id="fat32">32 GB を超える USB メモリでのエラー</h3>
       <p>USB メモリは、机の引き出しにあったいちばん新しいものを使いました。128 GB でした。大きいぶんには困らないと思っていました。</p>
-      <p>手順は AI（Claude）に聞きながら進めていました。AI は「Format the drive as FAT32 first にチェックを入れれば一括で完了します」と言いました。「Format the drive as FAT32 first (erases everything on it)」と「Install with SRM」にチェックを入れて実行すると、17:14:00 に次のエラーで止まりました。</p>
+      <p>「Format the drive as FAT32 first (erases everything on it)」にチェックを入れれば、フォーマットと書き込みが一度に済むはずでした。これと「Install with SRM」にチェックを入れて実行すると、17:14:00 に次のエラーで止まりました。</p>
 <pre style="overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-bg);padding:12px 14px;border-radius:4px;font-size:.86em;line-height:1.7">Error: D:\ is larger than 32 GB; Windows built-in tools only format FAT32 up to 32 GB (use a smaller stick or a third-party FAT32 formatter)</pre>
       <p><img src="nbt-installer-fat32-error.jpg" alt="NBT Android Auto Installer が 32 GB を超える USB メモリで FAT32 フォーマットのエラーを出した画面" width="1600" height="1200" loading="lazy" style="max-width:100%;height:auto"></p>
-      <p>私は何も書かずに、エラーの写真だけを AI に送りました。AI は「前回の案内が誤りでした」と言い、Windows の「ディスクの管理」で領域を作り直す手順を出しました。</p>
-      <p>そのとおりに進めると、ファイルシステムの選択肢に FAT32 がありませんでした。私は「ファット32がない。」と送りました。音声入力です。返ってきた答えには、diskpart のコマンドが入っていました。</p>
+      <p>Windows の「ディスクの管理」で領域を作り直そうとすると、ファイルシステムの選択肢に FAT32 がありませんでした。</p>
       <p>このエラーでは USB メモリの中身は消えていません。Windows の標準の機能では、32 GB を超えるドライブを FAT32 にできません。2026.12.25.154 のインストーラーも Windows の標準の機能を使うため、USB メモリの上に 30000 MB の領域を作り、FAT32 でフォーマットしました。</p>
       <p>どちらの方法でも、選んだディスクの中身はすべて消えます。ほかの外付けディスクは外しておき、対象が USB メモリであることを確かめてから実行します。</p>
       <ul>
