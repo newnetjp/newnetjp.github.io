@@ -118,11 +118,12 @@
       <p>USB メモリ方式を選んでも、窓の上の案内は「Connect the laptop to the car via Ethernet (ENET), ignition on, enter IP and root password.」のままでした。</p>
 
       <h3 id="fat32">32 GB を超える USB メモリでのエラー</h3>
-      <p>USB メモリは、机の引き出しにあったいちばん新しいものを使いました。128 GB でした。</p>
+      <p>USB メモリは、机の引き出しにあったいちばん新しいものを使いました。128 GB でした。大きいぶんには困らないと思っていました。</p>
       <p>手順は AI（Claude）に聞きながら進めていました。AI は「Format the drive as FAT32 first にチェックを入れれば一括で完了します」と言いました。「Format the drive as FAT32 first (erases everything on it)」と「Install with SRM」にチェックを入れて実行すると、17:14:00 に次のエラーで止まりました。</p>
 <pre style="overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-bg);padding:12px 14px;border-radius:4px;font-size:.86em;line-height:1.7">Error: D:\ is larger than 32 GB; Windows built-in tools only format FAT32 up to 32 GB (use a smaller stick or a third-party FAT32 formatter)</pre>
       <p><img src="nbt-installer-fat32-error.jpg" alt="NBT Android Auto Installer が 32 GB を超える USB メモリで FAT32 フォーマットのエラーを出した画面" width="1600" height="1200" loading="lazy" style="max-width:100%;height:auto"></p>
-      <p>AI は「前回の案内が誤りでした」と言いました。私は「わかりました」とだけ返しました。</p>
+      <p>私は何も書かずに、エラーの写真だけを AI に送りました。AI は「前回の案内が誤りでした」と言い、Windows の「ディスクの管理」で領域を作り直す手順を出しました。</p>
+      <p>そのとおりに進めると、ファイルシステムの選択肢に FAT32 がありませんでした。私は「ファット32がない。」と送りました。音声入力です。返ってきた答えには、diskpart のコマンドが10行入っていました。</p>
       <p>このエラーでは USB メモリの中身は消えていません。2026.12.25.154 のインストーラーは、32 GB を超える USB メモリを FAT32 にできません。Windows のフォーマットの画面でも、32 GB を超えるドライブでは FAT32 が選択肢に出てきません。そこで、USB メモリの上に 32 GB 以下（30000 MB）の領域を作り、FAT32 でフォーマットしました。</p>
       <p>どちらの方法でも、選んだディスクの中身はすべて消えます。ほかの外付けディスクは外しておき、対象が USB メモリであることを確かめてから実行します。</p>
       <ul>
@@ -145,18 +146,19 @@ assign</pre>
 <pre style="overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-bg);padding:12px 14px;border-radius:4px;font-size:.86em;line-height:1.7">update file: UPD12345.BIN (15861760 bytes, ... version 2026.12.25.154-0d6c4616+CLEAN, slot auto (not in use), with SRM)
 verified E:\UPD12345.BIN (SHA-256 0b8a6e71eb2ec8be)
 Done. Plug the drive into the car USB port and start iDrive: Settings &gt; Software update, then reboot the head unit.</pre>
-      <p>約 30 GB の領域に書き込まれたのは、約 15.9 MB のファイル1つでした。</p>
+      <p>128 GB の USB メモリに書き込まれたのは、約 15.9 MB のファイル1つでした。容量の 0.012% です。</p>
 
       <h2 id="update">iDrive でのソフトウェア更新</h2>
       <p>車の USB ポートに USB メモリを挿し、MENU → 設定 → ソフトウェア更新 を選びました。17:27 に、こう出ました。</p>
       <p><img src="idrive-software-update-error.jpg" alt="iDrive のソフトウェア更新で「現在処理ができません。後ほどもう一度試みて下さい。」と表示された NBT の画面" width="1600" height="788" loading="lazy" style="max-width:100%;height:auto"></p>
       <p>これは想定どおりです。</p>
       <p>README には、ここで iDrive はエラーを出すが想定どおりで、その時点でファイルはもうヘッドユニットに入っている、とあります。インストーラーの README によると、ファイルには BMW の署名が無く、iDrive は展開した後で署名を確かめるためです。</p>
+      <p>画面には「後ほどもう一度試みて下さい」とありますが、もう一度試みる必要はありません。「キャンセル」を選び、USB メモリを抜きます。</p>
 
       <h2 id="reboot">再起動できないとき</h2>
       <p>USB メモリを抜いて、ヘッドユニットを再起動します。手順では、電源ボタンを30〜60秒長押しします。以前はこの長押しで再起動できましたが、このときは効きませんでした。</p>
       <p>GitHub の Discussions（#286）に、i3 の利用者から同じ報告があり、返信の中に対処がありました。車を降りて施錠し、鍵を持って離れ、ヘッドユニットを完全に眠らせてから始動する、というものです。待つ時間は、念のため10分とありました。</p>
-      <p>鍵を持って駐車場の端まで歩き、タイマーを10分に合わせました。#286 をもう一度読みながら待ちました。</p>
+      <p>鍵を持って駐車場の端まで歩き、タイマーを10分に合わせました。12月の17時半で、もう暗くなっていました。自分の車を、離れた場所から10分見ていました。</p>
       <p>10分待ってから始動すると、画面が出ました。</p>
 
       <h2 id="first">初回起動と電話の登録</h2>
@@ -185,7 +187,7 @@ Done. Plug the drive into the car USB port and start iDrive: Settings &gt; Softw
         <li>Mercusys MA30N（<code>2c4e:010a</code>）</li>
         <li>TP-Link Archer T2U Nano（<code>2357:011e</code>）</li>
       </ul>
-      <p>Archer T2U Nano は動きますが、Archer T2U と T2U Plus は動きません。T3U Nano は動きますが、T3U Plus は動きません。</p>
+      <p>Archer T2U Nano は動きますが、Archer T2U と T2U Plus は動きません。T3U Nano は動きますが、T3U Plus は動きません。注文の前に、商品名を一字ずつ読みました。</p>
       <p>作業した日の夜に出た試験版（pre-release）の README では、Archer T2U v3（<code>2357:011f</code>）と T2U Plus（<code>2357:0120</code>）が加わり、6機種になりました。T2U Plus を使えるのは、この試験版からです。</p>
       <p>「ワイヤレス CarPlay」と書いて売られている箱（Carlinkit、Ottocast など）は、この NBT では CarPlay に使えません。</p>
       <p>設定は、子機を挿す → 電話を車の Bluetooth とペアリングする → Connections → Wireless で電話にチェックを入れる → 30秒ほど待つ、の順です。</p>
